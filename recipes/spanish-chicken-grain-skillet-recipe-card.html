@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Pan Spanish Chicken &amp; Grain Skillet — Recipe Card</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0A0A0A;                          /* obsidian */
+    --cream: #101010;                       /* card sheet (name kept for house convention) */
+    --accent-soft: #141414;                 /* charcoal panel (name kept) */
+    --ink: #F2F0E4;                         /* champagne cream */
+    --muted: #8F8F8F;                       /* pewter */
+    --accent: #D4AF37;                      /* metallic gold */
+    --accent-bright: #F2E8C4;
+    --line: rgba(212, 175, 55, 0.3);
+    --line-soft: rgba(212, 175, 55, 0.14);
+    --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+    --font-body: "Josefin Sans", Futura, "Century Gothic", "Trebuchet MS", sans-serif;
+    --hatch: rgba(212, 175, 55, 0.035);
+    --glow: rgba(212, 175, 55, 0.12);
+    --glow-strong: rgba(212, 175, 55, 0.25);
+  }
+  /* Light Art Deco variant — ivory & antique gold. Toggled by the button
+     below via data-theme on <html>; dark is the default. */
+  :root[data-theme="light"] {
+    --bg: #EDE7D8;
+    --cream: #FAF7EE;
+    --accent-soft: #F3EDDE;
+    --ink: #2B2416;
+    --muted: #7A6F5C;
+    --accent: #8C6D1F;
+    --accent-bright: #5E4813;
+    --line: rgba(140, 109, 31, 0.4);
+    --line-soft: rgba(140, 109, 31, 0.18);
+    --hatch: rgba(140, 109, 31, 0.05);
+    --glow: rgba(60, 46, 10, 0.12);
+    --glow-strong: rgba(140, 109, 31, 0.3);
+  }
+  html, body {
+    background-color: var(--bg);
+    background-image:
+      repeating-linear-gradient(45deg, var(--hatch) 0 1px, transparent 1px 16px),
+      repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 16px);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  .eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  h1 { font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(24px, 5.5vw, 34px); line-height: 1.15;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); overflow-wrap: anywhere; }
+  .macros-label { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin: 12px 0 6px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .meta + .macros-label { margin-top: 10px; }
+  .chip { background: transparent; border: 1px solid var(--line); border-radius: 0;
+    padding: 6px 13px 5px; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink); }
+  .chip b { color: var(--accent); font-weight: 600; }
+
+  .section-label { font-family: var(--font-display); font-size: 14px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent);
+    margin-bottom: 10px; }
+  .ingredient-group { font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--accent); margin: 13px 0 5px; }
+  .ingredient-group:first-of-type { margin-top: 0; }
+
+  .ingredients { background: var(--accent-soft); border: 1px solid var(--line);
+    border-radius: 0; position: relative; }
+  .ingredients::before, .ingredients::after {
+    content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; }
+  .ingredients::before { top: 4px; left: 4px;
+    border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+  .ingredients::after { bottom: 4px; right: 4px;
+    border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .ingredients ul { list-style: none; }
+  .ingredients li { font-size: 12.5px; line-height: 1.45; padding: 5px 0 5px 18px;
+    border-bottom: 1px solid var(--line-soft); position: relative;
+    overflow-wrap: anywhere; }
+  .ingredients li:last-child { border-bottom: none; }
+  .ingredients li::before { content: ""; position: absolute; left: 1px; top: 10px;
+    width: 6px; height: 6px; border: 1.5px solid var(--accent);
+    transform: rotate(45deg); }
+  .opt { color: var(--muted); font-style: italic; }
+  .g { color: var(--muted); font-size: 11px; }
+
+  footer { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line);
+    font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); display: flex; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; }
+  .fn { font-style: italic; }
+
+  .page {
+    width: 100%; max-width: 210mm; margin: 0 auto; min-height: 100vh;
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+      linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+    background-size: 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px, 22px 2px, 2px 22px;
+    background-position: top left, top left, top right, top right,
+      bottom left, bottom left, bottom right, bottom right;
+    background-repeat: no-repeat;
+    border: 1px solid var(--line);
+    box-shadow: 0 0 25px var(--glow);
+    padding: clamp(18px, 4.5vw, 15mm);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .page > * { position: relative; }
+  .page::before { content: ""; position: absolute; inset: 7px;
+    border: 1px solid var(--line-soft); pointer-events: none; }
+
+  header { text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 6mm; }
+
+  .method ol, .use ol { list-style: none; counter-reset: step; }
+  .method li, .use li { counter-increment: step; position: relative;
+    padding: 0 0 12px 34px; font-size: 13px; line-height: 1.55;
+    overflow-wrap: anywhere; }
+  .method li::before, .use li::before { content: counter(step);
+    position: absolute; left: 0; top: -1px;
+    width: 24px; height: 24px; background: var(--accent); color: var(--bg);
+    border-radius: 0; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); }
+  .method li:not(:last-child)::after { content: ""; position: absolute; left: 11.5px;
+    top: 27px; bottom: 4px; width: 1px; background: var(--line-soft); }
+  .step-head { color: var(--accent); font-weight: 600; }
+
+  .footnote, .swap-note, .note { margin-top: 8px; font-size: 11px; line-height: 1.5;
+    color: var(--muted); background: var(--accent-soft);
+    border: 1px solid var(--line-soft); border-left: 3px solid var(--accent);
+    border-radius: 0; padding: 3mm 4mm; overflow-wrap: anywhere; }
+  .footnote b, .swap-note b, .note b { color: var(--ink); }
+  .serve { margin-top: 6px; background: var(--accent-soft); border: 1px solid var(--line-soft);
+    border-radius: 0; padding: 4mm 5mm; font-size: 12px; line-height: 1.5;
+    overflow-wrap: anywhere; }
+  .serve b { color: var(--accent); }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 66mm) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 11mm);
+    margin-top: 7mm; flex: 1;
+  }
+  .ingredients, .method { min-width: 0; }
+  .ingredients { padding: 6mm; align-self: start; }
+
+  @media (max-width: 560px) {
+    .body { grid-template-columns: 1fr; gap: 7mm; }
+  }
+
+  .theme-toggle {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    font-family: inherit; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 0;
+    padding: 10px 16px 8px; cursor: pointer;
+    transition: all .3s ease-out;
+  }
+  .theme-toggle:hover { border-color: var(--accent); box-shadow: 0 0 15px var(--glow-strong); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    .theme-toggle { display: none; }
+    html, body { background-color: var(--bg); }
+    .page { width: 210mm; min-height: 297mm; max-width: none;
+      margin: 0 auto; padding: 14mm 15mm 12mm; box-shadow: none; }
+    .body { grid-template-columns: minmax(0, 66mm) minmax(0, 1fr); gap: 11mm; }
+  }
+</style>
+</head>
+<body>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
+  <div class="page">
+    <header>
+      <div class="eyebrow">Recipe</div>
+      <h1>One-Pan Spanish Chicken &amp; Grain Skillet</h1>
+      <div class="meta">
+        <span class="chip"><b>Prep</b> 15 min</span>
+        <span class="chip"><b>Cook</b> 30 min</span>
+        <span class="chip"><b>Serves</b> 2&ndash;3</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="ingredients">
+        <div class="section-label">Ingredients</div>
+
+        <div class="ingredient-group">From your kitchen</div>
+        <ul>
+          <li>1 pouch Merchant Gourmet Spanish-style grains &amp; rice <span class="g">(250 g)</span></li>
+          <li>1 tin black beans, drained and rinsed <span class="g">(400 g)</span></li>
+          <li>1 onion, diced</li>
+          <li>1&ndash;2 peppers, deseeded and cut into bite-sized chunks</li>
+          <li>1 carrot, finely diced</li>
+          <li>A handful of mushrooms, sliced</li>
+          <li>&frac14; white cabbage, core removed and finely shredded</li>
+          <li>1 tsp smoked paprika</li>
+          <li>&frac12; tsp ground cumin</li>
+          <li>Pinch of chili flakes</li>
+          <li>1 tsp olive or vegetable oil</li>
+          <li>Salt and freshly ground black pepper</li>
+        </ul>
+
+        <div class="ingredient-group">From the supermarket</div>
+        <ul>
+          <li>4 bone-in, skin-on chicken thighs <span class="opt">(or boneless thighs)</span></li>
+          <li>150 ml chicken or vegetable stock <span class="opt">(or &frac12; stock cube dissolved in 150 ml boiling water)</span></li>
+        </ul>
+
+        <div class="ingredient-group">To serve <span class="opt">(optional)</span></div>
+        <ul>
+          <li>Fresh flat-leaf parsley or coriander</li>
+          <li>Lemon or lime wedges</li>
+          <li>Natural yogurt or sour cream</li>
+        </ul>
+      </aside>
+
+      <section class="method">
+        <div class="section-label">Method</div>
+        <ol>
+          <li><span class="step-head">Season the chicken.</span> Pat the chicken thighs dry with kitchen paper and season well with salt, black pepper and &frac12; tsp of the smoked paprika.</li>
+          <li><span class="step-head">Brown the chicken.</span> Heat the oil in a large, deep frying pan over medium-high heat. Lay the chicken thighs skin-side down in the pan and sear undisturbed for 6&ndash;7 minutes until the skin is golden and crisp. Flip for 2 minutes, then transfer to a plate.</li>
+          <li><span class="step-head">Soften the veg.</span> Reduce the heat to medium. Add the onion, carrot and peppers to the pan with a pinch of salt and cook for 5 minutes. Add the mushrooms and shredded white cabbage, cooking for another 4&ndash;5 minutes until the cabbage wilts and chars lightly at the edges.</li>
+          <li><span class="step-head">Simmer the chicken.</span> Stir in the remaining &frac12; tsp smoked paprika, the cumin and chili flakes for 30 seconds. Pour in the stock, scraping up any browned bits from the pan. Nestle the chicken thighs back in skin-side up (keeping the skin above the liquid), cover with a lid, and simmer gently for 12&ndash;15 minutes until cooked through (8 minutes for boneless thighs).</li>
+          <li><span class="step-head">Fold in grains &amp; beans.</span> Lift the chicken onto a warm plate. Stir the drained black beans and Merchant Gourmet Spanish grains into the pan with the vegetables. Simmer uncovered for 3&ndash;4 minutes until piping hot and the grains have absorbed the pan juices (add a splash of water if dry).</li>
+          <li><span class="step-head">Serve.</span> Sit the crispy chicken thighs on top of the skillet, finish with a squeeze of lemon or lime, and scatter over fresh herbs.</li>
+        </ol>
+
+        <div class="serve"><b>Tip on the cabbage</b> &mdash; Shredding the white cabbage thinly lets it wilt down into sweet, tender ribbons alongside the peppers and onions while soaking up the smoky paprika and stock.</div>
+        <div class="note"><b>Chorizo removed.</b> The original recipe also used 100 g cooking chorizo, fried first and folded back in with the grains. It&rsquo;s been left out of this version.</div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Recipe card</span>
+      <span>Adapted &middot; chorizo removed</span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'recipe-cards-theme';
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      function apply(t) {
+        if (t === 'light') { root.setAttribute('data-theme', 'light'); }
+        else { root.removeAttribute('data-theme'); }
+        if (btn) {
+          btn.textContent = t === 'light' ? 'Dark' : 'Light';
+          btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' theme');
+        }
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      apply(saved === 'light' ? 'light' : 'dark');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
