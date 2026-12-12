@@ -58,6 +58,7 @@
     color: var(--muted); margin: 12px 0 6px; }
   .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
   .meta + .macros-label { margin-top: 10px; }
+  .macros-note { margin-top: 6px; font-size: 10.5px; font-style: italic; letter-spacing: 0.02em; color: var(--muted); }
   .chip { background: transparent; border: 1px solid var(--line); border-radius: 0;
     padding: 6px 13px 5px; font-size: 10px; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--ink); }
@@ -185,10 +186,16 @@
     <header>
       <div class="eyebrow">Recipe</div>
       <h1>Chilli Lime Chicken &amp; Charred Corn Bowl</h1>
-      <div class="macros-label">Macros &middot; per serving</div>
+      <div class="macros-label">Nutrition &middot; per serving &middot; ~ = estimated</div>
+      <div class="meta">
+        <span class="chip"><b>Serves</b> ~4</span>
+        <span class="chip"><b>58 g</b> protein</span>
+        <span class="chip"><b>~4.5 g</b> fibre</span>
+      </div>
+      <div class="macros-note">Servings estimated from the stated protein</div>
+      <div class="macros-label">Also per serving &middot; from the recipe</div>
       <div class="meta">
         <span class="chip"><b>475</b> kcal</span>
-        <span class="chip"><b>58 g</b> protein</span>
         <span class="chip"><b>21 g</b> carbs</span>
         <span class="chip"><b>18 g</b> fat</span>
       </div>

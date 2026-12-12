@@ -58,6 +58,7 @@
     color: var(--muted); margin: 12px 0 6px; }
   .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
   .meta + .macros-label { margin-top: 10px; }
+  .macros-note { margin-top: 6px; font-size: 10.5px; font-style: italic; letter-spacing: 0.02em; color: var(--muted); }
   .chip { background: transparent; border: 1px solid var(--line); border-radius: 0;
     padding: 6px 13px 5px; font-size: 10px; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--ink); }
@@ -182,7 +183,13 @@
     <header>
       <div class="eyebrow">Chicken Marinade &middot; No. I</div>
       <h1>Hot Honey Harissa</h1>
-      <div class="meta"><span class="chip"><b>For</b> 6 chicken thighs</span></div>
+      <div class="macros-label">Nutrition &middot; per thigh &middot; ~ = estimated</div>
+      <div class="meta">
+        <span class="chip"><b>Serves</b> 6</span>
+        <span class="chip"><b>~22 g</b> protein</span>
+        <span class="chip"><b>~1.5 g</b> fibre</span>
+      </div>
+      <div class="macros-note">Includes the chicken &middot; based on ~110 g boneless thighs</div>
     </header>
     <section class="ingredients">
       <div class="section-label">Marinade</div>

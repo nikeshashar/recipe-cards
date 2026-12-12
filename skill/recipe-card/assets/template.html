@@ -17,7 +17,8 @@
   To make a real card:
     1. Replace title / chips / ingredients / method with the extracted content.
     2. Duplicate <li> items as needed; lists stretch to any length.
-    3. Show macro chips ONLY if the source gives macros; otherwise delete that row.
+    3. ALWAYS keep the nutrition row (servings, protein, fibre); mark estimates
+       with "~". Extra source macros (kcal/carbs/fat) only if given.
     4. Add .ingredient-group headings only when the recipe has sub-sections.
     5. Use .footnote + <sup>*</sup> to flag any preserved typo/glitch.
     6. .g is for a muted second unit (e.g. gram weights).
@@ -86,6 +87,7 @@
     color: var(--muted); margin: 12px 0 6px; }
   .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
   .meta + .macros-label { margin-top: 10px; }
+  .macros-note { margin-top: 6px; font-size: 10.5px; font-style: italic; letter-spacing: 0.02em; color: var(--muted); }
   .chip { background: transparent; border: 1px solid var(--line); border-radius: 0;
     padding: 6px 13px 5px; font-size: 10px; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--ink); }
@@ -214,11 +216,27 @@
       <div class="eyebrow">Recipe</div>
       <h1>Roast Tomato &amp; Basil Soup</h1>
 
-      <!-- Show macro chips only if the source provides macros, else delete this block -->
-      <div class="macros-label">Macros &middot; per serving</div>
+      <!-- Nutrition row: ALWAYS shown. Source figures as given; estimates
+           (UK food data) prefixed "~" and the label says so. See SKILL.md. -->
+      <div class="macros-label">Nutrition &middot; per serving &middot; ~ = estimated</div>
+      <div class="meta">
+        <span class="chip"><b>Serves</b> 4</span>
+        <span class="chip"><b>9 g</b> protein</span>
+        <span class="chip"><b>~5 g</b> fibre</span>
+      </div>
+      <!-- Optional caption for exclusions/assumptions behind the estimate -->
+      <div class="macros-note">Excludes the crusty bread</div>
+
+      <!-- Time/other metadata only if the source gives it, else delete -->
+      <div class="meta">
+        <span class="chip"><b>Prep</b> 15 min</span>
+        <span class="chip"><b>Cook</b> 40 min</span>
+      </div>
+
+      <!-- Other source macros only if given, else delete this block -->
+      <div class="macros-label">Also per serving &middot; from the recipe</div>
       <div class="meta">
         <span class="chip"><b>320</b> kcal</span>
-        <span class="chip"><b>9 g</b> protein</span>
         <span class="chip"><b>28 g</b> carbs</span>
         <span class="chip"><b>18 g</b> fat</span>
       </div>
