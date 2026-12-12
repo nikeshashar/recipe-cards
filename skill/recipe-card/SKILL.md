@@ -5,7 +5,7 @@ description: Turn a screenshot or photo of a recipe into a clean, printable reci
 
 # Recipe Card
 
-Convert a recipe shown in uploaded image(s) into a styled, printable HTML recipe card. Each card has a **dish title**, the **ingredients**, and the **method** (how to cook). Optional extras — servings, prep/cook time, macros — are shown only when the image actually contains them.
+Convert a recipe shown in uploaded image(s) into a styled, printable HTML recipe card. Each card has a **dish title**, the **ingredients**, and the **method** (how to cook). Every card also carries a **nutrition row** at the top (servings, protein, fibre — see below). Other extras — prep/cook time, calories, carbs, fat — are shown only when the image actually contains them.
 
 ## Workflow
 
@@ -35,12 +35,17 @@ People often upload a recipe in pieces, scrolled top-to-bottom but **not always 
 
 The card must faithfully represent the recipe. A missing step or a changed quantity ruins a dish, so accuracy beats polish.
 
-- **Never invent content.** Don't add ingredients, steps, quantities, times, servings, or macros that aren't in the image. Don't "improve" or round the recipe.
+- **Never invent content.** Don't add ingredients, steps, quantities or times that aren't in the image. Don't "improve" or round the recipe. The one deliberate exception is the nutrition row below, where estimates are allowed but always marked.
 - **Preserve quantities and units exactly** ("1½ cups", "200g", "2 tbsp"). If the source gives **two units** (e.g. "2 cups all-purpose flour 260g"), keep both.
 - **Keep the original order** of ingredients and steps. Don't merge, split, or reorder.
 - **Preserve groupings.** If ingredients sit under sub-headings ("For the sauce", "Marinade", "Salad"), keep them as ingredient groups. For multi-part recipes (cake + frosting + syrup), group both the ingredients and the method by component, numbering each component's steps from 1 as the source does.
 - **Ingredients buried in prose:** when a recipe writes quantities inside the method instead of as a list (common on social media), extract them into a proper grouped ingredient list, then keep the method steps too. This is reorganising stated content, not inventing.
-- **Metadata and macros are opt-in.** Show a servings/time chip or a macros block only if those figures appear in the image. If no serving count is given, don't invent one — say so in a footnote if useful.
+- **Nutrition row (always shown).** Directly under the title, every card shows **Servings · Protein · Fibre** per serving, labelled `Nutrition · per <serving/roll/pot/thigh/…> · ~ = estimated` (or `· from the recipe` when every figure is the source's own).
+  - Use the source's own figures whenever it gives them, unmarked.
+  - Otherwise estimate from the ingredient quantities using UK food composition data (AOAC fibre), and prefix the value with `~`. Round protein to the nearest gram, and values under 10 g to the nearest 0.5 g; use `<1 g` for trace amounts.
+  - If the source gives no serving count, estimate one from the quantities (e.g. dough weight ÷ ball size) and mark it `~`.
+  - Exclude ingredients with no stated amount or that are optional, and say so in a short `.macros-note` caption under the row (e.g. "Excludes the rice base · amount not given"). For marinades, include the chicken and state the thigh weight assumed.
+  - Any other source macros (kcal, carbs, fat) go in a second row labelled `Also per serving · from the recipe`, below the time chips.
 - **Title:** use the dish name shown. If there's none (the post starts mid-recipe), infer a short, plain descriptive name from the components and tell the user you inferred it.
 - **Attribute the source** when the screenshot shows it (handle, site, byline) in the footer.
 
@@ -100,7 +105,7 @@ For several recipes, default to **one file with each card on its own printable p
 
 ## Template usage
 
-`assets/template.html` is a complete worked example, not a fill-in form. Replicate its layout and CSS, then adapt: duplicate `<li>`s freely, add `.ingredient-group` headings only when there are sub-sections, show macro chips only when macros are given, delete the meta row if there's no metadata, and use the footnote component for any flagged glitch. The muted unit style (`.g`) is for second units like gram weights.
+`assets/template.html` is a complete worked example, not a fill-in form. Replicate its layout and CSS, then adapt: duplicate `<li>`s freely, add `.ingredient-group` headings only when there are sub-sections, always keep the nutrition row (servings, protein, fibre — `~` for estimates), add the `Also per serving` row only when the source gives other macros, delete the time/meta row if there's no such metadata, and use the footnote component for any flagged glitch. The muted unit style (`.g`) is for second units like gram weights.
 
 ## Quick examples
 
